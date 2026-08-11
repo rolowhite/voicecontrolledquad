@@ -1,0 +1,20 @@
+services:
+  quadrotor:
+    build: .
+    image: quad_ws:latest
+    container_name: quad_ws
+    network_mode: host
+    ipc: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./src:/root/quad_ws/src   # live-edit source without rebuilding the image
+    devices:
+      - /dev/snd:/dev/snd   # real ALSA device passed in via usbipd-win -> WSL kernel
+    group_add:
+      - audio
+    privileged: true   # simplest way to guarantee ALSA device-node permissions inside WSL
+    stdin_open: true
+    tty: true

@@ -1,0 +1,14 @@
+# ROS 2 / colcon build artifacts
+build/
+install/
+log/
+
+# Python
+*.pyc
+__pycache__/
+
+# Windows download metadata junk
+*.Zone.Identifier
+
+# Mic test script output (if you saved recordings)
+*.wav
